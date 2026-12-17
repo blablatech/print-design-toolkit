@@ -5,6 +5,7 @@
 <title>Print & Design Toolkit</title>
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#192d32;background:#f1f5f3;--ink:#192d32;--accent:#166b58;--line:#d9e2de}*{box-sizing:border-box}body{margin:0}header{background:#173e37;color:#fff;padding:34px max(24px,calc((100vw - 1100px)/2))}header h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.04em}header p{margin:0;color:#cbe1d8}main{max-width:1120px;margin:auto;padding:24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}button{border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;background:var(--accent);color:#fff}button:hover{filter:brightness(.92)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #efae51;outline-offset:2px}nav button{background:#fff;border:1px solid var(--line);color:#384947}nav button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.panel[hidden]{display:none}h2{margin:0 0 5px;font-size:24px;letter-spacing:-.03em}.sub{color:#526963;margin:0 0 22px;font-size:14px;line-height:1.5}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:650;color:#324b44}input,select,textarea{width:100%;font:inherit;background:#fcfdfc;border:1px solid #cddbd5;border-radius:8px;padding:10px;margin-top:6px;color:var(--ink)}textarea{resize:vertical}small{display:block;color:#526963;line-height:1.6}.result{background:#f4f8f6;border:1px solid #dbe7e0;border-radius:12px;padding:20px;min-width:0}.big{font-size:clamp(25px,4vw,34px);font-weight:750;letter-spacing:-.04em;margin:8px 0 16px;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.metric strong{display:block;font-size:19px}.metric span{font-size:12px;color:#62716b}.error{color:#a72525;font-size:13px;min-height:20px;margin-top:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.swatch{height:126px;border-radius:10px;border:1px solid #91a39b;margin-bottom:14px}#preview,#qrPreview{min-height:160px;display:grid;place-items:center;padding:12px;background:#fff;border:1px solid #d9e2de;border-radius:10px}#preview svg,#qrPreview svg{display:block;max-width:100%;max-height:300px;width:100%;height:auto}footer{max-width:1120px;margin:0 auto;padding:0 24px 24px;color:#526963;font-size:12px}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:16px}main{padding:16px}.fields{gap:10px}}
+.export-menu{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.qr-type-heading,.export-menu h3{font-size:16px;margin:0 0 10px}.export-controls{display:flex;align-items:end;gap:12px;margin-bottom:10px;flex-wrap:wrap}.export-controls label{flex:1;min-width:145px}.export-info{flex:2;min-width:140px}.export-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.export-card{text-align:left;background:#fff;color:var(--ink);border:1px solid #cddbd5;padding:11px;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:4px}.export-card strong{font-size:15px;color:var(--accent)}.export-card span{font-size:11px;line-height:1.35;font-weight:500;color:#526963}.qr-types .export-card[aria-pressed=true]{background:#e8f4ee;border:2px solid var(--accent);padding:10px}.qr-types .export-card strong{font-size:13px}.qr-types .export-card{min-height:70px}.export-card:hover:not(:disabled){background:#edf7f2;border-color:var(--accent)}.export-card:disabled{opacity:.47;cursor:not-allowed}.export-status{margin-top:9px;min-height:20px}.export-status[data-error=true]{color:#a72525}@media(max-width:420px){.export-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -15,7 +16,7 @@
 <button role="tab" aria-controls="layout" aria-selected="false" id="tab-layout">Sheet layout</button>
 <button role="tab" aria-controls="colour" aria-selected="false" id="tab-colour">Colour converter</button>
 <button role="tab" aria-controls="cost" aria-selected="false" id="tab-cost">Print costing</button>
-<button role="tab" aria-controls="qr" aria-selected="false" id="tab-qr">SVG QR code</button>
+<button role="tab" aria-controls="qr" aria-selected="false" id="tab-qr">QR code</button>
 </nav>
 <section class="panel" role="tabpanel" aria-labelledby="tab-resolution" id="resolution">
 <h2>Resolution & size</h2><p class="sub">Calculate pixel dimensions for a finished print, or check effective PPI from an existing image.</p>
@@ -27,12 +28,12 @@
 </div><div class="error" id="rError" role="status"></div><small>For scaled artwork, enter working dimensions; target PPI and bleed are at final size. The paper preset resets scale to 1:1. Changing PPI metadata alone does not create image detail. Confirm the required resolution and bleed with your printer.</small></div><div class="result" aria-live="polite"><small>Required image pixels, including bleed</small><div class="big" id="rPixels"></div><div class="metrics"><div class="metric"><span>Final trim dimensions</span><strong id="rTrim"></strong></div><div class="metric"><span>Including bleed</span><strong id="rBleed"></strong></div><div class="metric wide"><span>Effective PPI at final trim size</span><strong id="rEffective"></strong></div></div></div></div>
 </section>
 <section class="panel" role="tabpanel" aria-labelledby="tab-layout" id="layout" hidden>
-<h2>Sheet layout</h2><p class="sub">Compare uniform portrait and rotated grids. Download an editable SVG with trim and bleed outlines.</p>
+<h2>Sheet layout</h2><p class="sub">Compare uniform portrait and rotated grids. Export trim and bleed guides in vector or image formats.</p>
 <div class="grid"><div><div class="fields">
 <label>Sheet width (mm)<input id="sw" type="number" min="0.01" step="any" value="297"></label><label>Sheet height (mm)<input id="sh" type="number" min="0.01" step="any" value="420"></label>
 <label>Item width (mm)<input id="aw" type="number" min="0.01" step="any" value="85"></label><label>Item height (mm)<input id="ah" type="number" min="0.01" step="any" value="55"></label>
 <label>Sheet margin (mm)<input id="margin" type="number" min="0" step="any" value="5"></label><label>Bleed per item (mm)<input id="lb" type="number" min="0" step="any" value="3"></label>
-<label>Gap between bleed boxes (mm)<input id="gap" type="number" min="0" step="any" value="2"></label><label>Orientation<select id="orientation"><option value="auto">Best uniform grid</option><option value="normal">Original</option><option value="rotated">Rotated 90°</option></select></label></div><div class="error" id="lError" role="status"></div><small>Gap is measured between the outside bleed boxes. The SVG is a layout guide, not a finished artwork or cutting/registration system.</small><div class="actions"><button id="layoutDownload">Download layout SVG</button></div></div>
+<label>Gap between bleed boxes (mm)<input id="gap" type="number" min="0" step="any" value="2"></label><label>Orientation<select id="orientation"><option value="auto">Best uniform grid</option><option value="normal">Original</option><option value="rotated">Rotated 90°</option></select></label></div><div class="error" id="lError" role="status"></div><small>Gap is measured between the outside bleed boxes. The SVG is a layout guide, not a finished artwork or cutting/registration system.</small><section class="export-menu" id="layoutMenu" aria-labelledby="layoutExportHeading"><h3 id="layoutExportHeading">Download format</h3><div class="export-controls"><label>Image resolution<select id="layoutPpi"><option value="96">96 PPI · screen</option><option value="150">150 PPI</option><option value="300" selected>300 PPI · print</option><option value="600">600 PPI</option><option value="1200">1200 PPI</option></select></label><small class="export-info" id="layoutExportInfo" aria-live="polite"></small></div><div class="export-cards"><button type="button" class="export-card" data-format="svg" aria-label="Download SVG" disabled><strong>SVG ↓</strong><span>Editable vector</span></button><button type="button" class="export-card" data-format="pdf" aria-label="Download PDF" disabled><strong>PDF ↓</strong><span>Vector, actual size</span></button><button type="button" class="export-card" data-format="png" aria-label="Download PNG" disabled><strong>PNG ↓</strong><span>Lossless image</span></button><button type="button" class="export-card" data-format="jpg" aria-label="Download JPEG" disabled><strong>JPEG ↓</strong><span>Smaller photo file</span></button><button type="button" class="export-card" data-format="webp" aria-label="Download WebP" disabled><strong>WebP ↓</strong><span>Web & sharing</span></button><button type="button" class="export-card" data-format="tiff" aria-label="Download TIFF" disabled><strong>TIFF ↓</strong><span>Lossless print image</span></button></div><small class="export-status" id="layoutExportStatus" role="status"></small><small>SVG and PDF retain vector detail. PNG and TIFF include print-resolution metadata; JPEG and WebP are RGB images for sharing.</small></section></div>
 <div class="result" aria-live="polite"><small>Items per sheet</small><div class="big" id="lCount"></div><div id="preview"></div><div class="metrics" style="margin-top:12px"><div class="metric"><span>Selected grid</span><strong id="lGrid"></strong></div><div class="metric"><span>Trim area usage</span><strong id="lUse"></strong></div></div></div></div>
 </section>
 <section class="panel" role="tabpanel" aria-labelledby="tab-colour" id="colour" hidden>
@@ -53,15 +54,16 @@
 </div><div class="error" id="costError" role="status"></div><small>Tax defaults to 0%. Only include tax when applicable. This is an estimate, not tax advice or an invoice.</small></div><div class="result" aria-live="polite"><small>Quoted total (AED)</small><div class="big" id="total"></div><div class="metrics"><div class="metric"><span>Print area</span><strong id="area"></strong></div><div class="metric"><span>Cost incl. waste</span><strong id="baseCost"></strong></div><div class="metric"><span>Before tax</span><strong id="preTax"></strong></div><div class="metric"><span>Tax amount</span><strong id="taxCost"></strong></div></div></div></div>
 </section>
 <section class="panel" role="tabpanel" aria-labelledby="tab-qr" id="qr" hidden>
-<h2>SVG QR code</h2><p class="sub">Create an editable black-and-white vector QR code for short links or text. It is generated locally, not sent to a server.</p>
+<h2>QR code</h2><p class="sub">Create QR codes for contacts, websites, Wi-Fi, messages, events and more. It is generated locally, not sent to a server.</p>
 <div class="grid"><div><div class="fields">
-<label class="wide">Link or text<textarea id="qrText" rows="4" spellcheck="false">https://example.com</textarea></label>
+<div class="wide"><h3 class="qr-type-heading">QR content type</h3><div class="export-cards qr-types" id="qrTypes" aria-label="QR content type"></div><div class="fields" id="qrFields" style="margin-top:14px"></div><small>All details are encoded directly in the QR. Anyone scanning it can read them. Use only information you intend to share.</small></div>
 <label>Printed size (mm)<input id="qrSize" type="number" min="1" step="any" value="40"></label><label>Error correction<input id="qrECC" value="L (low)" readonly></label>
-<label class="wide">Centre photo or logo (optional)<input id="qrLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-<div class="wide"><button id="qrRemoveLogo" type="button" disabled>Remove centre image</button><div id="qrLogoStatus" class="sub" role="status">PNG, JPEG or WebP up to 5 MB.</div></div></div><div id="qError" class="error" role="status"></div><small>Quiet zone: four modules. Plain QR: up to 106 ASCII bytes. With a centre image: high error correction (H), up to 58 ASCII bytes (57 with UTF-8 ECI). The image is embedded as a small PNG; QR modules remain vector. A centre image reduces scan reliability, even with stronger correction. Test the actual artwork with multiple scanners at the final printed size.</small><div class="actions"><button id="qrDownload">Download QR SVG</button></div></div><div class="result"><div id="qrPreview" aria-label="Generated QR code"></div><small id="qrInfo" style="margin-top:12px"></small></div></div>
+<label class="wide">Photo or logo (optional)<input id="qrLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="wide"><button id="qrRemoveLogo" type="button" disabled>Remove photo/logo</button><div id="qrLogoStatus" class="sub" role="status">PNG, JPEG or WebP up to 5 MB.</div></div></div><div id="qError" class="error" role="status"></div><small>Quiet zone: four modules. Plain QR: up to 2,953 ASCII bytes. With a logo: high error correction (H), up to 1,273 ASCII bytes. Unicode reduces the available byte capacity. The image is embedded as a small PNG near the centre, avoiding alignment patterns; QR modules remain vector. A centre image reduces scan reliability, even with stronger correction. Test the actual artwork with multiple scanners at the final printed size.</small><section class="export-menu" id="qrMenu" aria-labelledby="qrExportHeading"><h3 id="qrExportHeading">Download format</h3><div class="export-controls"><label>Image resolution<select id="qrPpi"><option value="96">96 PPI · screen</option><option value="150">150 PPI</option><option value="300" selected>300 PPI · print</option><option value="600">600 PPI</option><option value="1200">1200 PPI</option></select></label><small class="export-info" id="qrExportInfo" aria-live="polite"></small></div><div class="export-cards"><button type="button" class="export-card" data-format="svg" aria-label="Download SVG" disabled><strong>SVG ↓</strong><span>Editable vector</span></button><button type="button" class="export-card" data-format="pdf" aria-label="Download PDF" disabled><strong>PDF ↓</strong><span>Vector, actual size</span></button><button type="button" class="export-card" data-format="png" aria-label="Download PNG" disabled><strong>PNG ↓</strong><span>Lossless image</span></button><button type="button" class="export-card" data-format="jpg" aria-label="Download JPEG" disabled><strong>JPEG ↓</strong><span>Smaller photo file</span></button><button type="button" class="export-card" data-format="webp" aria-label="Download WebP" disabled><strong>WebP ↓</strong><span>Web & sharing</span></button><button type="button" class="export-card" data-format="tiff" aria-label="Download TIFF" disabled><strong>TIFF ↓</strong><span>Lossless print image</span></button></div><small class="export-status" id="qrExportStatus" role="status"></small><small>SVG and PDF retain vector detail. PNG and TIFF include print-resolution metadata; JPEG and WebP are RGB images for sharing.</small></section></div><div class="result"><div id="qrPreview" aria-label="Generated QR code"></div><small id="qrInfo" style="margin-top:12px"></small></div></div>
 </section>
 </main>
-<footer>Version 0.2.0 · Open source · Offline-ready · All calculations happen in this browser.</footer>
+<footer>Version 0.3.0 · Open source · Offline-ready · All calculations happen in this browser.</footer>
+<script src="vendor/qrcodegen.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -69,7 +71,7 @@ const fmt = (v,d=2) => Number(v).toLocaleString('en-US',{maximumFractionDigits:d
 const money = v => Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function num(id,min=0,max=1e9,integer=false){const el=$(id),v=Number(el.value);if(el.value.trim()===''||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw Error('Enter a valid value for '+el.parentElement.textContent.trim()+'.');return v;}
 function put(id,text){$(id).textContent=text;}
-function download(name,source){const u=URL.createObjectURL(new Blob([source],{type:'image/svg+xml;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function download(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function calcResolution(w,h,p,b,iw,ih){return {pixels:[Math.ceil((w+2*b)/25.4*p),Math.ceil((h+2*b)/25.4*p)],trim:[w,h],bleed:[w+2*b,h+2*b],effective:iw&&ih?[iw/(w/25.4),ih/(h/25.4)]:null};}
 function calcScaledResolution(w,h,p,b,iw,ih,scale=1){if(![1,2,5,10,20].includes(scale))throw Error('Unsupported artwork scale.');return calcResolution(w*scale,h*scale,p,b,iw,ih);}
 function calcLayout(sw,sh,aw,ah,margin,bleed,gap,orientation){function grid(w,h,rot){const bw=w+2*bleed,bh=h+2*bleed,cols=Math.max(0,Math.floor((sw-2*margin+gap+1e-9)/(bw+gap))),rows=Math.max(0,Math.floor((sh-2*margin+gap+1e-9)/(bh+gap)));return{w,h,bw,bh,cols,rows,count:cols*rows,rot};}const a=grid(aw,ah,false),b=grid(ah,aw,true);return orientation==='normal'?a:orientation==='rotated'?b:b.count>a.count?b:a;}
@@ -79,42 +81,296 @@ function rgbToCmyk([r,g,b]){r/=255;g/=255;b/=255;const k=1-Math.max(r,g,b);retur
 function cmykToRgb([c,m,y,k]){return [c,m,y].map(v=>Math.round(255*(1-v/100)*(1-k/100)));}
 function rgbToHex(rgb){return '#'+rgb.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}
 function calcCost(w,h,q,rate,waste,fixed,markup,tax){const area=w*h/1e4*q,base=area*(1+waste/100)*rate+fixed,pre=base*(1+markup/100),taxAmount=pre*tax/100;return{area,base,pre,taxAmount,total:pre+taxAmount};}
-// QR Model 2 byte mode: plain L (v1–5); centre-image H (v4–6).
-// Block sizes and error-correction parameters: QR Model 2 tables.
-const QR_PARAMS_L=[[[19],7],[[34],10],[[55],15],[[80],20],[[108],26]];
-const QR_PARAMS_H=[[[9],17],[[16],28],[[13,13],22],[[9,9,9,9],16],[[11,11,12,12],22],[[15,15,15,15],28]];
-const qrCapacity=param=>param[0].reduce((a,b)=>a+b,0);
-function qrCodewords(data,[sizes,degree]){const blocks=[];let at=0;for(const size of sizes){const block=data.slice(at,at+size);blocks.push({data:block,ecc:rsParity(block,degree)});at+=size;}const words=[];for(let i=0;i<Math.max(...sizes);i++)for(const b of blocks)if(i<b.data.length)words.push(b.data[i]);for(let i=0;i<degree;i++)for(const b of blocks)words.push(b.ecc[i]);return words;}
-function gfMul(x,y){let z=0;while(y){if(y&1)z^=x;y>>>=1;x<<=1;if(x&256)x^=0x11d;}return z;}
-function rsParity(data,degree){let gen=[1],root=1;for(let i=0;i<degree;i++){let n=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{n[j]^=v;n[j+1]^=gfMul(v,root);});gen=n;root=gfMul(root,2);}const out=data.concat(Array(degree).fill(0));for(let i=0;i<data.length;i++){const factor=out[i];if(factor)gen.forEach((v,j)=>out[i+j]^=gfMul(v,factor));}return out.slice(-degree);}
-function qrMatrix(text,withLogo=false){const bytes=Array.from(new TextEncoder().encode(text));if(!bytes.length)throw Error('Enter a link or some text.');const utf=bytes.some(b=>b>=128),need=(utf?12:0)+12+bytes.length*8,params=withLogo?QR_PARAMS_H:QR_PARAMS_L;let v=params.findIndex((p,i)=>(!withLogo||i>=3)&&qrCapacity(p)*8>=need)+1;if(v<1)throw Error(withLogo?'Centre image mode supports up to 58 ASCII bytes (57 with UTF-8 ECI). Shorten the link or remove the image.':'Text is too long for this version. Shorten the link or text.');const param=params[v-1],capacity=qrCapacity(param);let bits=[];const add=(n,k)=>{for(let i=k-1;i>=0;i--)bits.push(n>>>i&1);};if(utf){add(7,4);add(26,8);}add(4,4);add(bytes.length,8);bytes.forEach(b=>add(b,8));const cap=capacity*8;add(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);let data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));for(let i=0;data.length<capacity;i++)data.push(i%2?0x11:0xec);const words=qrCodewords(data,param);let stream=[];words.forEach(x=>{for(let i=7;i>=0;i--)stream.push(x>>>i&1);});const n=17+4*v;
-function build(mask){let m=Array.from({length:n},()=>Array(n).fill(null));const set=(x,y,b)=>{if(x>=0&&x<n&&y>=0&&y<n)m[y][x]=+b;};const finder=(cx,cy)=>{for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4);}};finder(3,3);finder(n-4,3);finder(3,n-4);
-for(let i=8;i<n-8;i++){set(i,6,i%2===0);set(6,i,i%2===0);}if(v>1){let p=n-7;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(p+x,p+y,Math.max(Math.abs(x),Math.abs(y))!==1);}
-let f=(withLogo?16:8)|mask,r=f;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);f=((f<<10)|r)^0x5412;const bit=i=>(f>>>i)&1;
-for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));for(let i=9;i<15;i++)set(14-i,8,bit(i));for(let i=0;i<8;i++)set(n-1-i,8,bit(i));for(let i=8;i<15;i++)set(8,n-15+i,bit(i));set(8,n-8,1);
-const masks=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(y/2)+Math.floor(x/3))%2===0,(x,y)=>(x*y%2+x*y%3)===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];let index=0,up=true;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let j=0;j<n;j++){const y=up?n-1-j:j;for(let x=right;x>=right-1;x--)if(m[y][x]===null){set(x,y,(stream[index++]||0)^+masks[mask](x,y));}}up=!up;}return m;}
-function penalty(m){let p=0;const lines=m.concat(m[0].map((_,i)=>m.map(row=>row[i])));for(const line of lines){let run=1;for(let i=1;i<=n;i++){if(i<n&&line[i]===line[i-1])run++;else{if(run>=5)p+=run-2;run=1;}}const s=line.join('');for(let i=0;i<=n-11;i++)if(['00001011101','10111010000'].includes(s.slice(i,i+11)))p+=40;}for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++)if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])p+=3;const dark=m.flat().reduce((a,b)=>a+b,0);p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;return p;}
-let best=null,score=Infinity;for(let i=0;i<8;i++){const m=build(i),p=penalty(m);if(p<score){score=p;best=m;}}return{matrix:best,version:v,bytes:bytes.length,ecc:withLogo?'H':'L'};}
-// A module-aligned 7- or 9-module white plate with a 1-module inset.
-// Versions 4–6 have no centre alignment pattern. Larger versions are not used for image mode.
-function qrLogoBox(modules){if(![33,37,41].includes(modules))throw Error('Centre images require QR versions 4–6.');const side=modules===41?9:7;return {x:4+(modules-side)/2,side,inset:1};}
-function qrSvg(matrix,mm,logo=null){const n=matrix.length+8;let p='';matrix.forEach((row,y)=>row.forEach((b,x)=>{if(b)p+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';}));let overlay='';if(logo){if(!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(logo))throw Error('Invalid embedded PNG.');const {x,side,inset}=qrLogoBox(matrix.length),size=side-2*inset;overlay='<rect x="'+x+'" y="'+x+'" width="'+side+'" height="'+side+'" fill="#fff"/><image x="'+(x+inset)+'" y="'+(x+inset)+'" width="'+size+'" height="'+size+'" preserveAspectRatio="xMidYMid meet" xlink:href="'+logo+'"/>';}return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+mm+'mm" height="'+mm+'mm" viewBox="0 0 '+n+' '+n+'" role="img" aria-label="QR code"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+p+'" fill="#000" shape-rendering="crispEdges"/>'+overlay+'</svg>';}
+// QR Model 2 byte mode, with UTF-8 ECI for non-ASCII data.
+// QR payload builders. Only the generated content is encoded; no network calls.
+const QR_TYPES={
+ url:{label:'Website',desc:'Link, social or hosted file',fields:[['url','Website / file URL','url','https://example.com']]},
+ contact:{label:'Contact card',desc:'Save a vCard contact',fields:[['first','First name'],['last','Last name'],['company','Company'],['title','Job title'],['mobile','Mobile number','tel'],['phone','Work telephone','tel'],['email','Email','email'],['website','Website','url'],['street','Street address'],['city','City'],['region','State / region'],['postal','Postal code'],['country','Country'],['note','Note','textarea']]},
+ wifi:{label:'Wi-Fi',desc:'Join a wireless network',fields:[['ssid','Network name (SSID)'],['security','Security','select',[['WPA','WPA / WPA2'],['nopass','Open (no password)'],['WEP','WEP (legacy)']]],['password','Password','password'],['hidden','Hidden network','checkbox']]},
+ email:{label:'Email',desc:'Compose an email',fields:[['email','To email','email'],['subject','Subject'],['body','Message','textarea']]},
+ phone:{label:'Phone call',desc:'Dial a telephone number',fields:[['phone','Phone number','tel']]},
+ sms:{label:'SMS',desc:'Compose a text message',fields:[['phone','Phone number','tel'],['body','Message','textarea']]},
+ whatsapp:{label:'WhatsApp',desc:'Open a chat',fields:[['phone','International number, e.g. +971…','tel'],['body','Message','textarea']]},
+ location:{label:'Location',desc:'Coordinates on a map',fields:[['lat','Latitude (−90 to 90)','number'],['lon','Longitude (−180 to 180)','number']]},
+ event:{label:'Calendar event',desc:'Save an event',fields:[['title','Event title'],['start','Start date and time (UTC)','datetime-local'],['end','End date and time (UTC)','datetime-local'],['location','Location'],['description','Description','textarea']]},
+ text:{label:'Plain text',desc:'Any short text',fields:[['text','Text','textarea']]}
+};
+function qrTextEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+function foldQrLine(line){
+ let out='',width=0;
+ for(const ch of line){const bytes=new TextEncoder().encode(ch).length;if(width+bytes>75){out+='\r\n ';width=1;}out+=ch;width+=bytes;}return out;
+}
+function qrLines(lines){return lines.map(foldQrLine).join('\r\n')+'\r\n';}
+function qrUrl(value){let url;try{url=new URL(value);}catch{throw Error('Enter a complete http:// or https:// URL.');}if(!['http:','https:'].includes(url.protocol))throw Error('Use an http:// or https:// URL.');return url.href;}
+function qrPhone(value,international=false){const phone=value.replace(/[\s().-]/g,'');if(!(international?/^\+[1-9]\d{3,14}$/:/^\+?\d{3,15}$/).test(phone))throw Error(international?'Enter an international number starting with + and country code.':'Enter a valid phone number.');return phone;}
+function qrEmail(value){if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(value))throw Error('Enter a valid email address.');return value;}
+function qrWifiEscape(value){return value.replace(/[\\;,:"]/g,'\\$&');}
+function qrCalendarTime(value){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)||!Number.isFinite(Date.parse(value+'Z'))||new Date(value+'Z').toISOString().slice(0,16)!==value)throw Error('Enter valid UTC start and end dates.');return value.replace(/[-:]/g,'')+'00Z';}
+function qrPayload(type,fields){
+ const f=key=>String(fields[key]??'').trim(),raw=key=>String(fields[key]??'');
+ switch(type){
+ case 'url':return qrUrl(f('url'));
+ case 'text':if(!f('text'))throw Error('Enter text.');return raw('text');
+ case 'contact':{
+  const first=f('first'),last=f('last'),company=f('company'),name=[first,last].filter(Boolean).join(' ')||company;
+  if(!name)throw Error('Enter a contact name or company.');
+  const lines=['BEGIN:VCARD','VERSION:3.0','N:'+qrTextEscape(last)+';'+qrTextEscape(first)+';;;','FN:'+qrTextEscape(name)];
+  if(company)lines.push('ORG:'+qrTextEscape(company));
+  if(f('title'))lines.push('TITLE:'+qrTextEscape(f('title')));
+  if(f('mobile'))lines.push('TEL;TYPE=CELL:'+qrPhone(f('mobile')));
+  if(f('phone'))lines.push('TEL;TYPE=WORK,VOICE:'+qrPhone(f('phone')));
+  if(f('email'))lines.push('EMAIL;TYPE=INTERNET:'+qrTextEscape(qrEmail(f('email'))));
+  if(f('website'))lines.push('URL:'+qrTextEscape(qrUrl(f('website'))));
+  const address=['street','city','region','postal','country'].map(f);
+  if(address.some(Boolean))lines.push('ADR;TYPE=WORK:;;'+address.map(qrTextEscape).join(';'));
+  if(f('note'))lines.push('NOTE:'+qrTextEscape(raw('note')));
+  return qrLines([...lines,'END:VCARD']);
+ }
+ case 'wifi':{
+  const ssid=raw('ssid'),security=f('security')||'WPA',password=raw('password');
+  if(!ssid)throw Error('Enter the Wi-Fi network name.');
+  if(!['WPA','WEP','nopass'].includes(security))throw Error('Choose a Wi-Fi security type.');
+  if(security!=='nopass'&&!password)throw Error('Enter the Wi-Fi password.');
+  return 'WIFI:T:'+security+';S:'+qrWifiEscape(ssid)+';'+(security==='nopass'?'':'P:'+qrWifiEscape(password)+';')+(fields.hidden?'H:true;':'')+';';
+ }
+ case 'email':{
+  const email=qrEmail(f('email')),query=[];
+  if(f('subject'))query.push('subject='+encodeURIComponent(raw('subject')));
+  if(f('body'))query.push('body='+encodeURIComponent(raw('body')));
+  return 'mailto:'+encodeURIComponent(email).replace(/%40/g,'@')+(query.length?'?'+query.join('&'):'');
+ }
+ case 'phone':return 'tel:'+qrPhone(f('phone'));
+ case 'sms':return 'SMSTO:'+qrPhone(f('phone'))+':'+raw('body');
+ case 'whatsapp':return 'https://wa.me/'+qrPhone(f('phone'),true).slice(1)+(f('body')?'?text='+encodeURIComponent(raw('body')):'');
+ case 'location':{
+  const lat=Number(f('lat')),lon=Number(f('lon'));
+  if(!f('lat')||!f('lon')||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Enter valid latitude and longitude.');
+  return 'geo:'+lat+','+lon;
+ }
+ case 'event':{
+  if(!f('title'))throw Error('Enter an event title.');
+  const start=qrCalendarTime(f('start')),end=qrCalendarTime(f('end'));
+  if(end<=start)throw Error('The end must be after the start.');
+  let hash=2166136261;for(const ch of [f('title'),start,end,f('location')].join('\n'))hash=Math.imul(hash^ch.codePointAt(0),16777619);
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//blablatech//Print Design Toolkit//EN','BEGIN:VEVENT','UID:'+(hash>>>0).toString(16)+'@blablatech','DTSTAMP:'+stamp,'DTSTART:'+start,'DTEND:'+end,'SUMMARY:'+qrTextEscape(f('title'))];
+  if(f('location'))lines.push('LOCATION:'+qrTextEscape(f('location')));
+  if(f('description'))lines.push('DESCRIPTION:'+qrTextEscape(raw('description')));
+  return qrLines([...lines,'END:VEVENT','END:VCALENDAR']);
+ }
+ default:throw Error('Choose a QR content type.');
+ }
+}
+
+function qrMatrix(text,withLogo=false){
+ const data=Array.from(new TextEncoder().encode(text));
+ if(!data.length)throw Error('Enter the required QR content.');
+ if(data.length>(withLogo?1273:2953))throw Error('QR content is too long. Shorten the details or remove the logo.');
+ const {QrCode,QrSegment,Ecc}=QRCodeGen,utf=data.some(b=>b>=128);
+ const segments=[...(utf?[QrSegment.makeEci(26)]:[]),QrSegment.makeBytes(data)];
+ let qr;
+ try{qr=QrCode.encodeSegments(segments,withLogo?Ecc.HIGH:Ecc.LOW,withLogo?4:1,40,-1,false);}
+ catch(e){if(e instanceof RangeError)throw Error('QR content is too long. Shorten the details or remove the logo.');throw e;}
+ return {matrix:qr.getModules().map(row=>row.map(Number)),version:qr.version,bytes:data.length,ecc:withLogo?'H':'L'};
+}
+// Keep a conservative small white plate near the centre. Avoid alignment
+// patterns on larger versions, as well as finder, timing and version areas.
+function qrLogoBox(modules){
+ const version=(modules-17)/4;
+ if(!Number.isInteger(version)||version<4||version>40)throw Error('Invalid QR logo version.');
+ const side=version<=5?7:9,centre=(modules-side)/2;
+ if(version<=6)return {x:4+centre,y:4+centre,side,inset:1};
+ const count=Math.floor(version/7)+2,step=version===32?26:Math.ceil((version*4+4)/(count*2-2))*2,positions=[6];
+ for(let p=modules-7;positions.length<count;p-=step)positions.splice(1,0,p);
+ let best=null,score=Infinity;
+ for(let y=10;y+side<=modules-10;y++)for(let x=10;x+side<=modules-10;x++){
+  if(positions.some(py=>positions.some(px=>x<=px+2&&x+side-1>=px-2&&y<=py+2&&y+side-1>=py-2)))continue;
+  const distance=(x-centre)**2+(y-centre)**2;if(distance<score){score=distance;best={x:x+4,y:y+4,side,inset:1};}
+ }
+ if(!best)throw Error('No safe logo area on this QR symbol.');
+ return best;
+}
+function qrSvg(matrix,mm,logo=null){const n=matrix.length+8;let p='';matrix.forEach((row,y)=>row.forEach((b,x)=>{if(b)p+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';}));let overlay='';if(logo){if(!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(logo))throw Error('Invalid embedded PNG.');const {x,y,side,inset}=qrLogoBox(matrix.length),size=side-2*inset;overlay='<rect x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" fill="#fff"/><image x="'+(x+inset)+'" y="'+(y+inset)+'" width="'+size+'" height="'+size+'" preserveAspectRatio="xMidYMid meet" xlink:href="'+logo+'"/>';}return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+mm+'mm" height="'+mm+'mm" viewBox="0 0 '+n+' '+n+'" role="img" aria-label="QR code"><rect width="'+n+'" height="'+n+'" fill="#fff"/><path d="'+p+'" fill="#000" shape-rendering="crispEdges"/>'+overlay+'</svg>';}
+// Export dimensions preserve the requested physical size. QR raster sizes are
+// rounded up to complete modules so the quiet zone and edges remain pixel-aligned.
+function rasterSize(w,h,ppi,modules=0){
+ if(![w,h,ppi].every(v=>Number.isFinite(v)&&v>0))throw Error('Invalid export dimensions.');
+ let width=Math.ceil(w/25.4*ppi),height=Math.ceil(h/25.4*ppi);
+ if(modules){width=height=Math.ceil(width/modules)*modules;}
+ if(width>8192||height>8192||width*height>32_000_000)throw Error('Raster export exceeds 8,192 px per side or 32 megapixels. Choose a lower resolution or a vector format.');
+ return {width,height,ppiX:width*25.4/w,ppiY:height*25.4/h};
+}
+function pdfNumber(n){return Number(n.toFixed(6)).toString();}
+function pdfRect(x,y,w,h){return [x,y,w,h].map(pdfNumber).join(' ')+' re\n';}
+function pdfRGB(hex){return hexToRgb(hex).map(v=>pdfNumber(v/255)).join(' ');}
+function layoutPdfCommands({sw,sh,g,m,b,gap}){
+ let out=pdfRGB('#ffffff')+' rg '+pdfRGB('#7b918a')+' RG .3 w '+pdfRect(0,0,sw,sh)+'B\n';
+ for(let row=0;row<g.rows;row++)for(let col=0;col<g.cols;col++){
+  const x=m+col*(g.bw+gap),y=m+row*(g.bh+gap);
+  out+=pdfRGB('#e6f1ec')+' rg '+pdfRGB('#8aa99b')+' RG .25 w [1 1] 0 d '+pdfRect(x,y,g.bw,g.bh)+'B\n';
+  out+=pdfRGB('#166b58')+' RG .35 w [] 0 d '+pdfRect(x+b,y+b,g.w,g.h)+'S\n';
+ }
+ return out;
+}
+function qrPdfCommands(matrix,mm,logo=null){
+ const n=matrix.length+8,s=mm/n;
+ let out='1 1 1 rg '+pdfRect(0,0,mm,mm)+'f\n0 0 0 rg\n';
+ for(let y=0;y<matrix.length;y++)for(let x=0;x<matrix.length;){
+  if(!matrix[y][x]){x++;continue;}
+  const start=x;while(x<matrix.length&&matrix[y][x])x++;
+  out+=pdfRect((start+4)*s,(y+4)*s,(x-start)*s,s);
+ }
+ out+='f\n';
+ if(logo){
+  const {x,y,side,inset}=qrLogoBox(matrix.length),available=(side-2*inset)*s;
+  const ratio=Math.min(available/logo.width,available/logo.height),w=logo.width*ratio,h=logo.height*ratio;
+  const left=(x+inset)*s+(available-w)/2,top=(y+inset)*s+(available-h)/2;
+  out+='1 1 1 rg '+pdfRect(x*s,y*s,side*s,side*s)+'f\n';
+  // The page's drawing coordinates point down; the image matrix flips the image back.
+  out+='q '+[w,0,0,-h,left,top+h].map(pdfNumber).join(' ')+' cm /Logo Do Q\n';
+ }
+ return out;
+}
+// Minimal single-page PDF writer: vector paths, optional opaque RGB logo,
+// byte-accurate stream lengths and cross-reference offsets. No external libraries.
+function buildPdf(w,h,commands,logo=null){
+ if(![w,h].every(v=>Number.isFinite(v)&&v>0&&v<=5080))throw Error('PDF dimensions must be between 0 and 5,080 mm. Use SVG for larger artwork.');
+ const encoder=new TextEncoder(),parts=[],offsets=[0];let length=0;
+ const add=value=>{const bytes=typeof value==='string'?encoder.encode(value):value;parts.push(bytes);length+=bytes.length;};
+ const object=(id,body)=>{offsets[id]=length;add(id+' 0 obj\n');add(body);add('\nendobj\n');};
+ const stream=(id,dict,data)=>{offsets[id]=length;const bytes=typeof data==='string'?encoder.encode(data):data;add(id+' 0 obj\n<< '+dict+' /Length '+bytes.length+' >>\nstream\n');add(bytes);add('\nendstream\nendobj\n');};
+ const scale=72/25.4,W=pdfNumber(w*scale),H=pdfNumber(h*scale);
+ add('%PDF-1.4\n');add(Uint8Array.of(37,226,227,207,211,10));
+ object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ object(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ object(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << '+(logo?'/XObject << /Logo 5 0 R >>':'')+' >> /Contents 4 0 R >>');
+ stream(4,'','q '+pdfNumber(scale)+' 0 0 -'+pdfNumber(scale)+' 0 '+H+' cm\n'+commands+'Q\n');
+ if(logo){if(logo.rgb.length!==logo.width*logo.height*3)throw Error('Invalid PDF logo pixels.');stream(5,'/Type /XObject /Subtype /Image /Width '+logo.width+' /Height '+logo.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8',logo.rgb);}
+ const start=length;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function rgbPixels(rgba){
+ const rgb=new Uint8Array(rgba.length/4*3);
+ for(let i=0,j=0;i<rgba.length;i+=4)for(let c=0;c<3;c++)rgb[j++]=rgba[i+c];
+ return rgb;
+}
+// Baseline TIFF: uncompressed 8-bit RGB, single strip, inch resolution.
+function buildTiff(rgba,{width,height,ppiX,ppiY}){
+ const tags=13,ifdEnd=8+2+12*tags+4,bits=ifdEnd,xres=bits+6,yres=xres+8,pixels=yres+8;
+ const bytes=new Uint8Array(pixels+width*height*3),v=new DataView(bytes.buffer);
+ bytes[0]=73;bytes[1]=73;v.setUint16(2,42,true);v.setUint32(4,8,true);v.setUint16(8,tags,true);
+ let i=10;const tag=(id,type,count,value)=>{v.setUint16(i,id,true);v.setUint16(i+2,type,true);v.setUint32(i+4,count,true);v.setUint32(i+8,value,true);i+=12;};
+ tag(256,4,1,width);tag(257,4,1,height);tag(258,3,3,bits);tag(259,3,1,1);tag(262,3,1,2);tag(273,4,1,pixels);tag(274,3,1,1);tag(277,3,1,3);tag(278,4,1,height);tag(279,4,1,width*height*3);tag(282,5,1,xres);tag(283,5,1,yres);tag(296,3,1,2);
+ for(let j=0;j<3;j++)v.setUint16(bits+2*j,8,true);
+ for(const [at,ppi] of [[xres,ppiX],[yres,ppiY]]){v.setUint32(at,Math.round(ppi*1000),true);v.setUint32(at+4,1000,true);}
+ for(let j=0,k=pixels;j<rgba.length;j+=4)for(let c=0;c<3;c++)bytes[k++]=rgba[j+c];
+ return new Blob([bytes],{type:'image/tiff'});
+}
+function pngCRC(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+async function pngWithResolution(blob,{ppiX,ppiY}){
+ const original=new Uint8Array(await blob.arrayBuffer()),v=new DataView(original.buffer);
+ if(original.length<33||v.getUint32(0)!==0x89504e47||v.getUint32(4)!==0x0d0a1a0a)throw Error('Unable to encode PNG.');
+ const chunk=new Uint8Array(21),cv=new DataView(chunk.buffer);cv.setUint32(0,9);chunk.set([112,72,89,115],4);cv.setUint32(8,Math.round(ppiX/0.0254));cv.setUint32(12,Math.round(ppiY/0.0254));chunk[16]=1;cv.setUint32(17,pngCRC(chunk.subarray(4,17)));
+ const parts=[original.subarray(0,8)];let p=8;
+ while(p+12<=original.length){const size=v.getUint32(p),end=p+12+size;if(end>original.length)throw Error('Invalid PNG chunk.');const type=v.getUint32(p+4);if(type!==0x70485973)parts.push(original.subarray(p,end));if(type===0x49484452)parts.push(chunk);p=end;}
+ return new Blob(parts,{type:'image/png'});
+}
+function loadImage(url){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Unable to render the artwork.'));image.src=url;});}
+async function logoPixels(source){
+ if(!source)return null;
+ const image=await loadImage(source),canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas is unavailable.');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0);
+ return {width:canvas.width,height:canvas.height,rgb:rgbPixels(ctx.getImageData(0,0,canvas.width,canvas.height).data)};
+}
+async function rasterExport(model,format,ppi){
+ const size=rasterSize(model.w,model.h,ppi,model.matrix?model.matrix.length+8:0),{width,height}=size;
+ const svg=model.source.replace(/^(<svg[^>]*?\bwidth=")[^"]+(" height=")[^"]+(")/,(_,a,b,c)=>a+width+'px'+b+height+'px'+c);
+ const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+ try{
+  const image=await loadImage(url),ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas is unavailable.');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(image,0,0,width,height);
+  if(format==='tiff')return buildTiff(ctx.getImageData(0,0,width,height).data,size);
+  const mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[format];
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,0.95));
+  if(!blob||blob.type!==mime)throw Error('This browser does not support '+format.toUpperCase()+' export. Choose PNG or SVG.');
+  return format==='png'?await pngWithResolution(blob,size):blob;
+ }finally{URL.revokeObjectURL(url);canvas.width=canvas.height=0;}
+}
+async function exportArtwork(model,format,ppi){
+ if(format==='svg')return new Blob([model.source],{type:'image/svg+xml;charset=utf-8'});
+ if(format==='pdf'){
+  if(model.matrix){const logo=await logoPixels(model.logo);return buildPdf(model.w,model.h,qrPdfCommands(model.matrix,model.w,logo),logo);}
+  return buildPdf(model.w,model.h,layoutPdfCommands(model.layout));
+ }
+ if(!['png','jpg','webp','tiff'].includes(format))throw Error('Unsupported format.');
+ return rasterExport(model,format,ppi);
+}
+
 function renderResolution(){try{const w=num('rw',.01),h=num('rh',.01),p=num('ppi',1,100000),b=num('bleed'),a=$('iw').value.trim(),z=$('ih').value.trim();if(Boolean(a)!==Boolean(z))throw Error('Enter both existing image pixel dimensions, or leave both blank.');const v=calcScaledResolution(w,h,p,b,a?num('iw',1,1e9,true):null,z?num('ih',1,1e9,true):null,Number($('rScale').value));put('rPixels',v.pixels.map(x=>fmt(x,0)).join(' × ')+' px');put('rTrim',v.trim.map(x=>fmt(x)).join(' × ')+' mm');put('rBleed',v.bleed.map(x=>fmt(x)).join(' × ')+' mm');put('rEffective',v.effective?v.effective.map(x=>fmt(x,1)).join(' × ')+' PPI':'—');put('rError','');}catch(e){['rPixels','rTrim','rBleed','rEffective'].forEach(id=>put(id,'—'));put('rError',e.message);}}
-let layoutSource='',qrSource='',qrLogoData=null,logoToken=0,logoLoading=false,logoError='';
-function renderLayout(){layoutSource='';try{const sw=num('sw',.01),sh=num('sh',.01),w=num('aw',.01),h=num('ah',.01),m=num('margin'),b=num('lb'),gap=num('gap');const g=calcLayout(sw,sh,w,h,m,b,gap,$('orientation').value);if(g.count>5000)throw Error('Layout exceeds 5,000 items; use a smaller sheet or larger items.');put('lCount',fmt(g.count,0));put('lGrid',g.cols+' × '+g.rows+(g.rot?' · 90°':''));put('lUse',fmt(g.count*w*h/(sw*sh)*100,1)+'%');layoutSource=svgLayout(sw,sh,g,m,b,gap);$('preview').innerHTML=layoutSource;put('lError',g.count?'':'No items fit. Check sheet size, margins and bleed.');}catch(e){['lCount','lGrid','lUse'].forEach(id=>put(id,'—'));put('lError',e.message);$('preview').textContent='—';}$('layoutDownload').disabled=!layoutSource||$('lCount').textContent==='0';}
+let layoutSource='',qrSource='',qrLogoData=null,logoToken=0,logoLoading=false,logoError='',layoutModel=null,qrModel=null;
+function renderLayout(){layoutSource='';layoutModel=null;try{const sw=num('sw',.01),sh=num('sh',.01),w=num('aw',.01),h=num('ah',.01),m=num('margin'),b=num('lb'),gap=num('gap');const g=calcLayout(sw,sh,w,h,m,b,gap,$('orientation').value);if(g.count>5000)throw Error('Layout exceeds 5,000 items; use a smaller sheet or larger items.');put('lCount',fmt(g.count,0));put('lGrid',g.cols+' × '+g.rows+(g.rot?' · 90°':''));put('lUse',fmt(g.count*w*h/(sw*sh)*100,1)+'%');layoutSource=svgLayout(sw,sh,g,m,b,gap);if(g.count)layoutModel={source:layoutSource,w:sw,h:sh,layout:{sw,sh,g,m,b,gap}};$('preview').innerHTML=layoutSource;put('lError',g.count?'':'No items fit. Check sheet size, margins and bleed.');}catch(e){['lCount','lGrid','lUse'].forEach(id=>put(id,'—'));put('lError',e.message);$('preview').textContent='—';}updateExportMenu('layout');}
 function renderColor(){try{const hexMode=$('colourMode').value==='hex';$('hexFields').style.display=hexMode?'block':'none';$('cmykFields').style.display=hexMode?'none':'grid';$('cmykFields').hidden=hexMode;let rgb,cmyk;if(hexMode){rgb=hexToRgb($('hex').value);cmyk=rgbToCmyk(rgb);$('picker').value=rgbToHex(rgb).toLowerCase();}else{cmyk=['c','m','y','k'].map(id=>num(id,0,100));rgb=cmykToRgb(cmyk);}let hex=rgbToHex(rgb);$('swatch').style.backgroundColor=hex;put('outHex',hex);put('outRGB',rgb.join(' / '));put('outCMYK',cmyk.map(x=>fmt(x,1)).join(' / '));put('cError','');}catch(e){['outHex','outRGB','outCMYK'].forEach(id=>put(id,'—'));$('swatch').style.backgroundColor='transparent';put('cError',e.message);}}
 function renderCost(){try{const v=calcCost(num('cw',.01),num('ch',.01),num('qty',1,1e9,true),num('rate'),num('waste'),num('fixed'),num('markup'),num('tax',0,100));put('total','AED '+money(v.total));put('area',fmt(v.area)+' m²');put('baseCost','AED '+money(v.base));put('preTax','AED '+money(v.pre));put('taxCost','AED '+money(v.taxAmount));put('costError','');}catch(e){['total','area','baseCost','preTax','taxCost'].forEach(id=>put(id,'—'));put('costError',e.message);}}
-function renderQR(){qrSource='';$('qrECC').value=qrLogoData?'H (high)':'L (low)';$('qrRemoveLogo').disabled=!qrLogoData&&!logoLoading&&!logoError;try{if(logoLoading)throw Error('Loading centre image…');if(logoError)throw Error(logoError);const size=num('qrSize',1,10000),q=qrMatrix($('qrText').value,Boolean(qrLogoData));qrSource=qrSvg(q.matrix,size,qrLogoData);$('qrPreview').innerHTML=qrSource;put('qrInfo','Version '+q.version+' · ECC '+q.ecc+' · '+q.matrix.length+' × '+q.matrix.length+' modules · '+q.bytes+' bytes · '+fmt(size/(q.matrix.length+8),2)+' mm per module');put('qError','');}catch(e){$('qrPreview').textContent='—';put('qrInfo','');put('qError',e.message);}$('qrDownload').disabled=!qrSource;}
-async function loadQRLogo(file){const token=++logoToken;qrLogoData=null;logoError='';logoLoading=Boolean(file);renderQR();if(!file){put('qrLogoStatus','PNG, JPEG or WebP up to 5 MB.');return;}try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('Choose a PNG, JPEG or WebP image up to 5 MB.');const bitmap=await createImageBitmap(file);try{if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>25_000_000)throw Error('Use an image under 25 megapixels.');const scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const png=canvas.toDataURL('image/png');if(token===logoToken){qrLogoData=png;put('qrLogoStatus','Centre image loaded locally. It will be embedded in the SVG.');}}finally{bitmap.close();}}catch(e){if(token===logoToken){logoError=e.message||'Unable to decode the image.';put('qrLogoStatus',logoError);}}finally{if(token===logoToken){logoLoading=false;renderQR();}}}
+function renderQR(){qrSource='';qrModel=null;$('qrECC').value=qrLogoData?'H (high)':'L (low)';$('qrRemoveLogo').disabled=!qrLogoData&&!logoLoading&&!logoError;try{if(logoLoading)throw Error('Loading centre image…');if(logoError)throw Error(logoError);const size=num('qrSize',1,10000),q=qrMatrix(qrPayload(qrType,qrDrafts[qrType]),Boolean(qrLogoData));qrSource=qrSvg(q.matrix,size,qrLogoData);qrModel={source:qrSource,w:size,h:size,matrix:q.matrix,logo:qrLogoData};$('qrPreview').innerHTML=qrSource;put('qrInfo','Version '+q.version+' · ECC '+q.ecc+' · '+q.matrix.length+' × '+q.matrix.length+' modules · '+q.bytes+' bytes · '+fmt(size/(q.matrix.length+8),2)+' mm per module');put('qError','');}catch(e){$('qrPreview').textContent='—';put('qrInfo','');put('qError',e.message);}updateExportMenu('qr');}
+async function loadQRLogo(file){const token=++logoToken;qrLogoData=null;logoError='';logoLoading=Boolean(file);renderQR();if(!file){put('qrLogoStatus','PNG, JPEG or WebP up to 5 MB.');return;}try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('Choose a PNG, JPEG or WebP image up to 5 MB.');const bitmap=await createImageBitmap(file);try{if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>25_000_000)throw Error('Use an image under 25 megapixels.');const scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const png=canvas.toDataURL('image/png');if(token===logoToken){qrLogoData=png;put('qrLogoStatus','Centre image loaded locally. It will be included in downloaded artwork.');}}finally{bitmap.close();}}catch(e){if(token===logoToken){logoError=e.message||'Unable to decode the image.';put('qrLogoStatus',logoError);}}finally{if(token===logoToken){logoLoading=false;renderQR();}}}
 $('qrLogo').addEventListener('change',()=>loadQRLogo($('qrLogo').files[0]));$('qrRemoveLogo').addEventListener('click',()=>{$('qrLogo').value='';loadQRLogo(null);});
 const bind=(ids,fn)=>ids.forEach(id=>$(id).addEventListener('input',fn));
 $('preset').addEventListener('change',()=>{if($('preset').value!=='custom'){const [w,h]=$('preset').value.split(',');$('rw').value=w;$('rh').value=h;$('rScale').value='1';}renderResolution();});
 bind(['rw','rh','rScale'],()=>{$('preset').value='custom';renderResolution();});bind(['ppi','bleed','iw','ih'],renderResolution);
 bind(['sw','sh','aw','ah','margin','lb','gap','orientation'],renderLayout);
 bind(['colourMode','hex','c','m','y','k'],renderColor);$('picker').addEventListener('input',()=>{$('hex').value=$('picker').value;renderColor();});
-bind(['cw','ch','qty','rate','waste','fixed','markup','tax'],renderCost);bind(['qrText','qrSize'],renderQR);
-$('layoutDownload').addEventListener('click',()=>{if(layoutSource)download('print-layout.svg',layoutSource);});$('qrDownload').addEventListener('click',()=>{if(qrSource)download('print-qr.svg',qrSource);});
+bind(['cw','ch','qty','rate','waste','fixed','markup','tax'],renderCost);bind(['qrSize'],renderQR);
+let qrType='url';const qrDrafts={};
+for(const [type,config] of Object.entries(QR_TYPES)){
+ qrDrafts[type]=Object.fromEntries(config.fields.map(([key,,kind,value])=>[key,kind==='select'?value[0][0]:kind==='checkbox'?false:value||'']));
+ const button=document.createElement('button');button.type='button';button.className='export-card';button.dataset.qrType=type;button.setAttribute('aria-pressed','false');
+ const title=document.createElement('strong'),desc=document.createElement('span');title.textContent=config.label;desc.textContent=config.desc;button.append(title,desc);button.addEventListener('click',()=>selectQRType(type));$('qrTypes').append(button);
+}
+function selectQRType(type){
+ qrType=type;
+ for(const button of $('qrTypes').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.qrType===type));
+ const form=$('qrFields'),draft=qrDrafts[type];form.replaceChildren();
+ for(const [key,name,kind='text',options] of QR_TYPES[type].fields){
+  const label=document.createElement('label');label.textContent=name;label.className=kind==='textarea'||key==='url'?'wide':'';
+  const input=document.createElement(kind==='textarea'?'textarea':kind==='select'?'select':'input');
+  if(kind==='select'){for(const [value,text] of options){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);}}
+  else if(kind==='textarea')input.rows=3;
+  else{input.type=kind;if(kind==='number')input.step='any';}
+  if(kind==='checkbox'){input.checked=draft[key];input.style.width='auto';}else input.value=draft[key];
+  input.addEventListener('input',()=>{draft[key]=kind==='checkbox'?input.checked:input.value;renderQR();});label.append(input);form.append(label);
+ }
+ renderQR();
+}
+const exportBusy={layout:false,qr:false};
+const exportModel=prefix=>prefix==='layout'?layoutModel:qrModel;
+function updateExportMenu(prefix){
+ const model=exportModel(prefix),ppi=Number($(prefix+'Ppi').value);let rasterOK=false;
+ const info=$(prefix+'ExportInfo');info.textContent=model?'':'Create a valid design to export.';
+ if(model){
+  try{const size=rasterSize(model.w,model.h,ppi,model.matrix?model.matrix.length+8:0);rasterOK=true;info.textContent=fmt(size.width,0)+' × '+fmt(size.height,0)+' px'+(model.matrix?' · '+fmt(size.ppiX,1)+' actual PPI':'');}
+  catch(e){info.textContent=e.message;}
+  if(model.w>5080||model.h>5080)info.textContent+=" PDF is limited to 5,080 mm per side.";
+ }
+ for(const button of $(prefix+'Menu').querySelectorAll('[data-format]')){
+  const format=button.dataset.format;button.disabled=exportBusy[prefix]||!model||(format==='pdf'?(model.w>5080||model.h>5080):format!=='svg'&&!rasterOK);
+ }
+}
+for(const prefix of ['layout','qr']){
+ $(prefix+'Ppi').addEventListener('change',()=>updateExportMenu(prefix));
+ for(const button of $(prefix+'Menu').querySelectorAll('[data-format]'))button.addEventListener('click',async()=>{
+  const model=exportModel(prefix);if(!model||exportBusy[prefix])return;
+  const format=button.dataset.format,ppi=Number($(prefix+'Ppi').value),status=$(prefix+'ExportStatus');
+  exportBusy[prefix]=true;status.dataset.error='false';status.textContent='Preparing '+format.toUpperCase()+'…';updateExportMenu(prefix);
+  try{const blob=await exportArtwork(model,format,ppi);download('print-'+prefix+'.'+format,blob);status.textContent=format.toUpperCase()+' download started.';}
+  catch(e){status.dataset.error='true';status.textContent=e.message||'Unable to export artwork.';}
+  finally{exportBusy[prefix]=false;updateExportMenu(prefix);}
+ });
+}
 const tabs=[...document.querySelectorAll('[role=tab]')];function showTab(tab){tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',active);t.tabIndex=active?0:-1;$(t.getAttribute('aria-controls')).hidden=!active;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>showTab(t));t.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(j>=0){e.preventDefault();showTab(tabs[j]);tabs[j].focus();}});});showTab(tabs[0]);
-renderResolution();renderLayout();renderColor();renderCost();renderQR();
+renderResolution();renderLayout();renderColor();renderCost();selectQRType('url');
 </script>
 </body></html>
