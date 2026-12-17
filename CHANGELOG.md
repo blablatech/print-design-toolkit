@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Removed the Print Costing tool and its calculation code. The other four toolkit tabs and download formats are unchanged.
+
 ## 0.3.0
 
 - Added card-based QR content selection for websites, vCard contacts, Wi-Fi, email, phone, SMS, WhatsApp, locations, events and plain text.

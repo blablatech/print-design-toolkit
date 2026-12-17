@@ -9,14 +9,13 @@ A small, privacy-friendly collection of production tools for graphic designers, 
 3. Select a tool. All calculations, QR content and downloads are generated locally. Keep the `vendor/` folder beside `index.html` when using the toolkit offline.
 4. For a sheet layout or QR code, choose an output format from its download cards.
 
-## Features (v0.3.0)
+## Features (v0.3.1)
 
 | Tool | Purpose |
 |---|---|
 | Resolution & size | Convert physical dimensions and target PPI to required pixel dimensions, include bleed, check effective PPI. |
 | Sheet layout | Compare uniform normal and 90° rotated grids, with margins, bleed and gaps; export millimetre-sized vector guides or high-resolution raster images. |
 | Colour converter | Preview six-digit HEX/RGB and approximate mathematical CMYK conversion. |
-| Print costing | Estimate area-based printing costs in AED; include waste, fixed costs, markup and optional user-entered tax. |
 | QR code | Generate QR codes from websites, text, contact cards, Wi-Fi, email, telephone, SMS, WhatsApp, locations and calendar events; optionally include a photo/logo. |
 | Illustrator script (experimental) | Create a new CMYK A3/A4/A5 or custom document with an optional non-printing visual bleed guide. |
 
@@ -31,7 +30,6 @@ Save `illustrator/Create_Print_Artboard.jsx` locally. In Illustrator, choose **F
 - SVG colours are RGB; set the required CMYK profile and spot colours in the actual production file.
 - QR Model 2 supports versions 1–40 with byte-mode capacity up to 2,953 ASCII bytes at L correction, or 1,273 at H with a photo/logo. Non-ASCII content uses UTF-8 ECI and may require more bytes. The white quiet zone is four modules; the small logo plate is placed near the centre without covering alignment patterns. Logo uploads are PNG/JPEG/WebP only, at most 5 MB/25 megapixels. A logo, dense content, poor contrast or small prints may reduce scan reliability. Test every actual output with multiple devices at its final size.
 - Resolution calculations specify pixel requirements; they do not resample or restore images.
-- The costing calculator uses only the entered numbers and is not accounting or tax advice.
 
 ## Version 0.2.0
 

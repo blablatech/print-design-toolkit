@@ -18,7 +18,6 @@ assert.deepEqual(run('rgbToCmyk([255,255,255])'),[0,0,0,0]);
 assert.deepEqual(run('cmykToRgb([0,100,100,0])'),[255,0,0]);
 assert.deepEqual(run('hexToRgb("#166B58")'),[22,107,88]);
 assert.throws(()=>run('hexToRgb("invalid")'));
-assert.ok(Math.abs(run('calcCost(100,100,2,50,10,20,25,5).total')-170.625)<1e-8);
 assert.throws(()=>run('qrMatrix("x".repeat(2954))'));
 assert.throws(()=>run('qrMatrix("")'));
 const payloads=['a','https://example.com','x'.repeat(32),'x'.repeat(53),'x'.repeat(78),'x'.repeat(106),'Hello café'];
@@ -124,7 +123,7 @@ async function testMenuHandlers(){
  // Minimal test DOM: exercise the real card/form handlers and download flow.
  // Canvas codecs remain browser APIs; this mock only tests routing and errors.
  const elements=new Map(),downloads=[],objectUrls=new Map();let sequence=0,canvasMode='normal';
- const defaults={rw:'210',rh:'297',rScale:'1',ppi:'300',bleed:'3',iw:'',ih:'',sw:'297',sh:'420',aw:'85',ah:'55',margin:'5',lb:'3',gap:'2',orientation:'auto',colourMode:'hex',hex:'#166B58',cw:'208',ch:'400',qty:'2',rate:'45',waste:'5',fixed:'150',markup:'20',tax:'0',qrSize:'40',layoutPpi:'300',qrPpi:'300',preset:'210,297'};
+ const defaults={rw:'210',rh:'297',rScale:'1',ppi:'300',bleed:'3',iw:'',ih:'',sw:'297',sh:'420',aw:'85',ah:'55',margin:'5',lb:'3',gap:'2',orientation:'auto',colourMode:'hex',hex:'#166B58',qrSize:'40',layoutPpi:'300',qrPpi:'300',preset:'210,297'};
  const make=tag=>({tag,children:[],listeners:{},attrs:{},style:{},dataset:{},value:'',textContent:'',parentElement:{textContent:'test field'},disabled:false,
   setAttribute(key,value){this.attrs[key]=String(value);},getAttribute(key){return this.attrs[key];},addEventListener(key,fn){this.listeners[key]=fn;},
   append(...nodes){this.children.push(...nodes);},replaceChildren(){this.children=[];},remove(){},focus(){},
@@ -133,7 +132,10 @@ async function testMenuHandlers(){
  });
  const get=id=>{if(!elements.has(id)){const e=make('div');e.value=defaults[id]??'';elements.set(id,e);}return elements.get(id);};
  for(const prefix of ['layout','qr'])for(const format of ['svg','pdf','png','jpg','webp','tiff']){const b=make('button');b.dataset.format=format;get(prefix+'Menu').append(b);}
- const tabs=['resolution','layout','colour','cost','qr'].map(id=>{const t=make('button');t.setAttribute('aria-controls',id);return t;});
+ const tabIds=[...html.matchAll(/<button role="tab" aria-controls="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(tabIds,['resolution','layout','colour','qr']);
+ assert.doesNotMatch(html,/id="cost"|id="tab-cost"/);
+ const tabs=tabIds.map(id=>{const t=make('button');t.setAttribute('aria-controls',id);return t;});
  class MockURL extends URL{static createObjectURL(blob){const url='blob:mock'+(++sequence);objectUrls.set(url,blob);return url;}static revokeObjectURL(url){objectUrls.delete(url);}}
  class MockImage{set src(value){this.naturalWidth=24;this.naturalHeight=24;queueMicrotask(()=>this.onload());}}
  const pngFixture=Buffer.from(logo.split(',')[1],'base64');
@@ -148,6 +150,11 @@ async function testMenuHandlers(){
  const ui=vm.createContext({document:doc,TextEncoder,Blob,URL:MockURL,Image:MockImage,setTimeout:()=>{},console});
  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','vendor','qrcodegen.js'),'utf8'),ui);
  vm.runInContext(script,ui);
+ assert.equal(tabs[0].attrs['aria-selected'],'true');
+ tabs[2].listeners.keydown({key:'ArrowRight',preventDefault(){}});
+ assert.equal(tabs[3].attrs['aria-selected'],'true');
+ tabs[3].listeners.keydown({key:'ArrowRight',preventDefault(){}});
+ assert.equal(tabs[0].attrs['aria-selected'],'true');
  const cards=prefix=>get(prefix+'Menu').children;
  assert.equal(get('qrTypes').children.length,10);
  assert.ok(cards('qr').every(b=>!b.disabled));
