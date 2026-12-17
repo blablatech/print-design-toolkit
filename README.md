@@ -55,7 +55,7 @@ Optional independent QR scans: on Linux with Python 3, Pillow, Inkscape, and the
 
 The web UI and Adobe Illustrator integration still need manual testing in real applications.
 
-The GitHub Actions workflow also runs the Node tests on push and pull requests (Node 22 and 24). Browser and device-specific checks remain manual.
+Browser and device-specific checks remain manual.
 
 ## Contributing
 
